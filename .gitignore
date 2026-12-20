@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.backup-*
+*.log
+*.db
+.env
+.venv/
+build/
+dist/
+*.deb
+*.deb.sha256
+packaging/rsc-argus_*_amd64/
+tests/results/
+data/
+reports/

@@ -1,0 +1,82 @@
+[
+    {
+        "id": "RSC-001",
+        "title": "Ausencia de Content-Security-Policy",
+        "category": "Cabeceras HTTP",
+        "severity": "Sin clasificar",
+        "description": "El servidor no proporciona una política CSP mediante la cabecera HTTP correspondiente.",
+        "risk": "Ausencia de una capa adicional de protección contra contenido no autorizado.",
+        "recommendation": "Implementar una política CSP adaptada a los recursos legítimos de la aplicación.",
+        "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"
+    },
+    {
+        "id": "RSC-002",
+        "title": "Ausencia de X-Frame-Options",
+        "category": "Cabeceras HTTP",
+        "severity": "Sin clasificar",
+        "description": "No se identifica la cabecera X-Frame-Options.",
+        "risk": "Posible exposición a Clickjacking si no existen controles equivalentes.",
+        "recommendation": "Configurar X-Frame-Options o la directiva frame-ancestors de CSP.",
+        "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options"
+    },
+    {
+        "id": "RSC-003",
+        "title": "Ausencia de HSTS",
+        "category": "Cabeceras HTTP",
+        "severity": "Sin clasificar",
+        "description": "No se identifica la cabecera Strict-Transport-Security.",
+        "risk": "El navegador no recibe una política persistente de uso obligatorio de HTTPS.",
+        "recommendation": "Configurar HSTS después de verificar el funcionamiento correcto de HTTPS.",
+        "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security"
+    },
+    {
+        "id": "RSC-004",
+        "title": "Certificado TLS expirado",
+        "category": "SSL/TLS",
+        "severity": "Sin clasificar",
+        "description": "El certificado presentado ha superado su fecha de validez.",
+        "risk": "Errores de confianza e interrupciones del servicio.",
+        "recommendation": "Renovar el certificado y configurar alertas de vencimiento.",
+        "reference": "https://owasp.org/www-project-cheat-sheets/"
+    },
+    {
+        "id": "RSC-005",
+        "title": "Directory Listing",
+        "category": "Exposición de información",
+        "severity": "Sin clasificar",
+        "description": "El servidor permite visualizar el contenido de un directorio.",
+        "risk": "Posible exposición de archivos e información interna.",
+        "recommendation": "Deshabilitar el listado de directorios cuando no sea necesario.",
+        "reference": "https://cwe.mitre.org/data/definitions/548.html"
+    },
+    {
+        "id": "RSC-006",
+        "title": "Divulgación de versión del servidor",
+        "category": "Exposición de información",
+        "severity": "Informativa",
+        "description": "Las respuestas HTTP revelan información sobre el software del servidor.",
+        "risk": "Divulgación de detalles tecnológicos del entorno.",
+        "recommendation": "Reducir información innecesaria en las respuestas y mantener el software actualizado.",
+        "reference": "https://cwe.mitre.org/data/definitions/200.html"
+    },
+    {
+        "id": "RSC-007",
+        "title": "Cookie sin atributo HttpOnly",
+        "category": "Cookies y sesiones",
+        "severity": "Sin clasificar",
+        "description": "Una cookie no presenta el atributo HttpOnly.",
+        "risk": "Posible acceso mediante JavaScript a información sensible de sesión.",
+        "recommendation": "Aplicar HttpOnly a las cookies sensibles que no requieran acceso mediante JavaScript.",
+        "reference": "https://cwe.mitre.org/data/definitions/1004.html"
+    },
+    {
+        "id": "RSC-008",
+        "title": "Cookie sin atributo Secure",
+        "category": "Cookies y sesiones",
+        "severity": "Sin clasificar",
+        "description": "Una cookie no presenta el atributo Secure.",
+        "risk": "Posible transmisión de cookies sensibles mediante conexiones no cifradas.",
+        "recommendation": "Configurar Secure en las cookies sensibles y utilizar HTTPS.",
+        "reference": "https://cwe.mitre.org/data/definitions/614.html"
+    }
+]
