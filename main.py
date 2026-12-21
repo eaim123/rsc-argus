@@ -1,3 +1,4 @@
+from core.authorized_targets import is_authorized
 from core.nikto_engine import NiktoEngine
 import sys
 from ui.knowledge import KnowledgePage
@@ -28,7 +29,7 @@ from PySide6.QtWidgets import (
 BASE = Path(__file__).resolve().parent
 ASSETS = BASE / "assets"
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 
 class ArgusWindow(QMainWindow):
@@ -163,6 +164,10 @@ class ArgusWindow(QMainWindow):
             self.start_evaluation
         )
 
+        self.target_page.extend_requested.connect(
+            self.extend_evaluation
+        )
+
         self.engine.log.connect(
             self.live_console.append_log
         )
@@ -216,18 +221,12 @@ class ArgusWindow(QMainWindow):
         if self.live_console.running:
             return
 
-        if target.rstrip("/") != "http://127.0.0.1:8088":
+        if not is_authorized(target):
             self.target_page.output.append(
-                "[AVISO] Utilice el objetivo del laboratorio local."
+                "[AVISO] El objetivo no es una URL http/https válida."
             )
             return
 
-        if profile != "Auditoría de configuración":
-            self.target_page.output.append(
-                "[AVISO] Seleccione Auditoría de configuración. "
-                "Los demás perfiles aún no están implementados."
-            )
-            return
 
         self.findings_page.load_findings([])
 
@@ -244,7 +243,29 @@ class ArgusWindow(QMainWindow):
             "[INFO] Evaluación iniciada: " + target
         )
 
-        self.engine.start(target)
+        self.engine.start(target, profile)
+
+    def extend_evaluation(self):
+
+        if self.live_console.running:
+            return
+
+        self.target_page.show_extend(False)
+        self.findings_page.load_findings([])
+        self.target_page.start_button.setEnabled(False)
+
+        self.live_console.begin_session(
+            self.engine.target, "(extensión)", "Reintento extendido"
+        )
+
+        self.pages.setCurrentWidget(self.live_console)
+        self.buttons.button(2).setChecked(True)
+
+        self.dashboard_console.append(
+            "[INFO] Reintentando con más tiempo: " + self.engine.target
+        )
+
+        self.engine.retry_extended()
 
     def finish_evaluation(self, status):
 
@@ -254,6 +275,10 @@ class ArgusWindow(QMainWindow):
 
         self.target_page.output.append(
             "[INFO] Estado: " + status
+        )
+
+        self.target_page.show_extend(
+            status == "Finalizada" and self.engine.timed_out
         )
 
         self.dashboard_console.append(

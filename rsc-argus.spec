@@ -5,7 +5,7 @@ a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[('assets/argus.png', 'assets'), ('assets/argus-avatar.png', 'assets'), ('assets/argus-icon.png', 'assets'), ('assets/theme.qss', 'assets')],
+    datas=[('assets/argus.png', 'assets'), ('assets/argus-avatar.png', 'assets'), ('assets/argus-icon.png', 'assets'), ('assets/theme.qss', 'assets'), ('knowledge/catalog.json', 'knowledge')],
     hiddenimports=['openpyxl'],
     hookspath=[],
     hooksconfig={},

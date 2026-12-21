@@ -1,3 +1,4 @@
+from pathlib import Path
 from PySide6.QtCore import Signal
 from urllib.parse import urlsplit
 
@@ -12,12 +13,14 @@ from PySide6.QtWidgets import (
     QFrame,
     QTextEdit,
     QMessageBox,
+    QInputDialog,
 )
 
 
 class TargetPage(QWidget):
 
     assessment_requested = Signal(str, str, str)
+    extend_requested = Signal()
 
     def __init__(self):
         super().__init__()
@@ -56,6 +59,7 @@ class TargetPage(QWidget):
         self.project.setClearButtonEnabled(True)
 
         form.addRow("Sitio web:", self.target)
+
         form.addRow("Proyecto:", self.project)
 
         self.profile = QComboBox()
@@ -64,9 +68,6 @@ class TargetPage(QWidget):
             "Análisis rápido",
             "Análisis estándar",
             "Análisis completo",
-            "Auditoría de configuración",
-            "Exposición de información",
-            "Auditoría SSL/TLS",
         ])
 
         self.profile.setCurrentText("Análisis estándar")
@@ -75,32 +76,15 @@ class TargetPage(QWidget):
 
         self.profile_descriptions = {
             "Análisis rápido": (
-                "Análisis rápido de seguridad enfocado en información "
-                "del servidor, cabeceras HTTP y problemas comunes "
-                "de configuración."
+                "Comprobación básica de configuraciones HTTP."
             ),
             "Análisis estándar": (
-                "Evaluación general de seguridad web que incluye "
-                "vulnerabilidades conocidas, configuraciones inseguras, "
-                "software desactualizado y exposición de información."
+                "Configuraciones, información expuesta "
+                "e identificación de software."
             ),
             "Análisis completo": (
-                "Evaluación exhaustiva que incluye todas las "
-                "comprobaciones de seguridad habilitadas en Argus, "
-                "incluyendo SSL/TLS."
-            ),
-            "Auditoría de configuración": (
-                "Auditoría enfocada en configuraciones inseguras "
-                "del servidor web, ausencia de cabeceras de seguridad "
-                "y errores de configuración."
-            ),
-            "Exposición de información": (
-                "Evaluación de información expuesta involuntariamente, "
-                "versiones de software y mensajes de error detallados."
-            ),
-            "Auditoría SSL/TLS": (
-                "Evaluación de certificados digitales, vigencia, "
-                "protocolos TLS y configuración de cifrado."
+                "Evaluación ampliada de seguridad "
+                "en el laboratorio local."
             ),
         }
 
@@ -145,6 +129,15 @@ class TargetPage(QWidget):
         )
 
         layout.addWidget(self.start_button)
+
+        self.extend_button = QPushButton(
+            "Extender tiempo y reintentar"
+        )
+        self.extend_button.setVisible(False)
+        self.extend_button.clicked.connect(
+            lambda: self.extend_requested.emit()
+        )
+        layout.addWidget(self.extend_button)
 
         self.output = QTextEdit()
         self.output.setReadOnly(True)
@@ -229,3 +222,6 @@ class TargetPage(QWidget):
             project,
             self.profile.currentText()
         )
+
+    def show_extend(self, visible):
+        self.extend_button.setVisible(visible)
